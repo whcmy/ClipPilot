@@ -1,33 +1,152 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ClipPilot · 竖屏剪辑台</title>
-<link rel="stylesheet" href="/web/studio.css">
-<header><b><i>▶</i> ClipPilot</b><span>剪辑工作台</span><small>●　本地处理</small></header>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>ClipPilot · 剪辑工作台</title>
+  <link rel="icon" href="/web/mark.svg">
+  <link rel="stylesheet" href="/web/studio.css">
+  <script defer src="/web/studio.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/web/mark.svg" width="33" height="33" alt="">ClipPilot</div>
+  <div class="project"><h1 id="name">Relay 09</h1><span id="demo">示例项目</span></div>
+  <div class="actions">
+    <span class="local" title="视频仅在本机处理">本地运行</span>
+    <button id="help" class="icon" title="使用帮助" aria-label="使用帮助" data-icon="help"></button>
+    <button id="import" aria-label="导入素材" title="导入素材" class="secondary" data-icon="import">导入素材</button>
+    <button id="export" class="primary" data-icon="export" disabled>导出视频</button>
+  </div>
+</header>
 <main>
-<section class="title"><div><label>STUDIO　/　01</label><h1 id="name">Relay 09 <em>原创样片</em></h1></div>
-<div><label class="upload">＋ 导入 MP4<input type="file" id="video" accept="video/mp4"></label> <label class="upload" id="subLabel">导入 SRT<input type="file" id="srt" accept=".srt"></label></div></section>
-<article>
-<aside>
-<div class="player"><video id="preview" controls playsinline src="/sample" preload="auto"></video></div>
-<div class="line"><strong id="screen">原始素材</strong><button id="back" hidden>返回原片</button></div>
-<p id="details">40 秒 · 英文字幕 · 9:16</p>
-</aside>
-<section class="desk">
-<div class="controls">
-<label>目标平台<select id="platform"><option>TikTok</option><option>Shorts</option><option>Reels</option></select></label>
-<label>解说风格<select id="style"><option value="suspense">悬疑</option><option value="recap">剧情速览</option><option value="fast">快节奏</option></select></label>
-<label>选段依据<select id="strategy"><option value="blend">字幕 + 画面</option><option value="text">字幕线索</option><option value="visual">画面变化</option></select></label>
-<label>目标时长<select id="duration"><option value="15">约 15 秒</option><option value="30">约 30 秒</option><option value="60">约 60 秒</option></select></label>
-</div>
-<div class="line"><label><input id="ai" type="checkbox" disabled> Qwen 英文改写 <small id="check"></small></label><button id="analyze">重新选段 ↗</button></div>
-<hr><details id="summary" hidden><summary>Qwen 剧情草稿 · 基于字幕前 1800 字符，请核对</summary><p id="story"></p></details>
-<div class="line"><h2>高光时间轴</h2><span id="total"></span></div>
-<div id="track"></div><p id="hint">点击方块增减片段，点击时间码回看原片。分数表示选段优先级。</p>
-<div class="line"><h2>英文解说</h2><label><input type="checkbox" id="voice"> 英文配音</label></div>
-<div id="cards"></div>
-<p>词汇重合度仅供核对，事实和语气请对照原片确认。导出会替换原声。</p>
-<div class="line"><span id="status" role="status"></span><button class="primary" id="export" disabled>合成竖屏视频 →</button></div>
-<div id="files"></div>
-</section>
-</article>
-</main><script src="/web/studio.js"></script></html>
+  <section id="settings" class="panel" aria-label="剪辑设置">
+    <div class="heading">
+      <h2 data-icon="sliders">剪辑设置</h2>
+      <button class="icon" id="reset" title="恢复默认设置" aria-label="恢复默认设置" data-icon="reset"></button>
+    </div>
+    <div class="fields">
+      <div class="field platforms">
+        <label for="platform">目标平台</label>
+        <div class="box"><span id="platformIcon" data-icon="TikTok"></span>
+          <select id="platform"><option>TikTok</option><option value="Shorts">Shorts</option><option>Reels</option></select>
+          <span data-icon="down"></span>
+        </div>
+        <div class="segments" role="group" aria-label="目标平台" data-for="platform">
+          <button data-icon="TikTok" value="TikTok">TikTok</button>
+          <button data-icon="Shorts" value="Shorts">Shorts</button>
+          <button data-icon="Reels" value="Reels">Reels</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="style">解说风格</label>
+        <div class="box"><span data-icon="mic"></span>
+          <select id="style"><option value="suspense">悬疑</option><option value="recap">剧情速览</option><option value="fast">快节奏</option></select>
+          <span data-icon="down"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="strategy">选段策略</label>
+        <div class="box"><span data-icon="layers"></span>
+          <select id="strategy"><option value="blend">字幕 + 画面</option><option value="text">字幕线索</option><option value="visual">画面变化</option></select>
+          <span data-icon="down"></span>
+        </div>
+      </div>
+      <div class="field duration">
+        <label for="duration">目标时长</label>
+        <div class="box"><span data-icon="timer"></span><select id="duration"><option value="15">15 秒</option><option value="30">30 秒</option><option value="60">60 秒</option></select><span data-icon="down"></span></div>
+        <div class="segments" role="group" aria-label="目标时长" data-for="duration">
+          <button value="15">15 秒</button><button value="30">30 秒</button><button value="60">60 秒</button>
+        </div>
+      </div>
+    </div>
+    <div class="settingsFoot">
+      <label class="switch ai"><span data-icon="spark"></span>英文改写 <small id="check">Qwen</small><input id="ai" type="checkbox" disabled></label>
+      <button id="analyze" class="accent" data-icon="spark">智能选段</button>
+    </div>
+  </section>
+
+  <section id="viewer" class="panel" aria-label="视频预览">
+    <div class="heading">
+      <h2 data-icon="monitor" id="screen">原片预览</h2>
+      <span class="ratio" data-icon="portrait" id="ratio">9:16</span>
+      <button class="text" id="back" hidden>返回原片</button>
+      <button class="text" id="viewClip" hidden>查看成片</button>
+    </div>
+    <div class="stage" id="stage">
+      <video id="preview" playsinline preload="auto" src="/sample" poster="/web/relay.jpg" aria-label="预览视频"></video>
+    </div>
+    <div class="transport">
+      <input aria-label="视频进度" type="range" id="scrub" value="0" min="0" max="40" step="0.01">
+      <div class="bar">
+        <span class="time"><b id="now">00:00</b><span>/</span><span id="end">00:40</span></span>
+        <div class="playback">
+          <button class="icon" id="prev" data-icon="prev" title="上一段" aria-label="上一段"></button>
+          <button class="icon" id="play" data-icon="play" title="播放 (空格)" aria-label="播放"></button>
+          <button class="icon" id="next" data-icon="next" title="下一段" aria-label="下一段"></button>
+        </div>
+        <div class="viewActions">
+          <button class="icon" id="volume" data-icon="volume" title="静音" aria-label="静音"></button>
+          <button class="icon" id="full" data-icon="full" title="全屏" aria-label="全屏"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="script" class="panel" aria-label="解说编辑">
+    <div class="heading">
+      <h2 data-icon="wave">英文解说</h2>
+      <button class="text" id="summary" hidden data-icon="note">剧情</button>
+      <label class="switch" title="合成英文配音，替换原声">英文配音<input type="checkbox" id="voice"></label>
+    </div>
+    <div id="cards" tabindex="-1"></div>
+    <p class="info" data-icon="info">点击时间码回看原片，点击文案即可修改</p>
+  </section>
+
+  <section class="panel timeline" aria-label="高光时间轴">
+    <div class="heading">
+      <h2 data-icon="film">高光时间轴</h2>
+      <div id="total"></div>
+      <button class="icon" id="timelineHelp" title="查看时间轴说明" aria-label="查看时间轴说明" data-icon="help"></button>
+      <div class="zoom">
+        <button class="icon" id="smaller" data-icon="minus" aria-label="缩小时间轴" title="缩小"></button>
+        <input type="range" id="zoom" aria-label="时间轴缩放" value="1" min="1" max="3" step="0.25">
+        <button class="icon" id="bigger" data-icon="plus" aria-label="放大时间轴" title="放大"></button>
+        <button class="icon" id="fit" data-icon="fit" aria-label="重置缩放" title="重置缩放"></button>
+      </div>
+    </div>
+    <div id="scroll">
+      <div id="rail">
+        <div id="ruler" title="拖动或点击定位到原片"></div>
+        <div id="track"></div>
+        <div id="needle"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="notice" role="status" hidden></div>
+<dialog id="modal">
+  <div class="heading"><h2 id="dialogTitle"></h2><button class="icon" id="close" data-icon="close" aria-label="关闭"></button></div>
+  <div id="imports" hidden>
+    <p>选择本地 MP4 和对应的 UTF-8 字幕。素材只在本机处理。</p>
+    <button id="videoPick" class="file" data-icon="film"><span id="videoLabel">选择 MP4 视频</span><small>3 秒至 10 分钟</small></button>
+    <button id="srtPick" class="file" data-icon="note"><span id="srtLabel">选择 SRT 字幕</span><small>可选</small></button>
+    <input type="file" id="video" accept=".mp4,video/mp4" hidden>
+    <input type="file" id="srt" accept=".srt" hidden>
+    <p id="details"></p>
+    <div class="endActions"><button id="sample" class="text">载入示例项目</button><button id="apply" class="primary">导入并选段</button></div>
+  </div>
+  <div id="guide" hidden>
+    <h3>01　选段</h3><p>导入 MP4 和 SRT，或直接体验示例。调整设置后点击「智能选段」，将重新生成解说。打开 Qwen 可根据字幕生成英文稿和剧情摘要。</p>
+    <h3>02　高光时间轴</h3><p>点击缩略图增减片段，最多选 16 段。紫框表示已选，数字越高，推荐优先级越高。悬停可查看字幕和画面分数。拖动刻度尺定位，用空格播放或暂停。</p>
+    <h3>03　核对与导出</h3><p>点击时间码回看片段，在原字幕下修改英文解说。词汇重合度仅供参考。每段不超过 18 词，建议 6 至 10 词。成片会替换原声，关闭配音即导出静音视频。</p>
+  </div>
+  <div id="plot" hidden><p>根据字幕前 1800 字符生成，请对照原片核实。</p><p id="story"></p></div>
+  <div id="downloads" hidden>
+    <p id="outputDetails"></p><div id="files"></div>
+  </div>
+  <div id="confirm" hidden><p>继续将替换当前选段和解说稿，未导出的修改会丢失。</p><div class="endActions"><button id="cancel" class="secondary">取消</button><button class="primary" id="replace">继续</button></div></div>
+</dialog>
+</body>
+</html>

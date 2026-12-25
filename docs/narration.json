@@ -11,8 +11,8 @@
         "lost",
         "!"
       ],
-      "visual": 73,
-      "blend": 83,
+      "visual": 100,
+      "blend": 96,
       "line": "A red warning signal. Signal lost!",
       "mode": "Qwen",
       "overlap": 100,
@@ -31,8 +31,8 @@
         "breaks",
         "!"
       ],
-      "visual": 90,
-      "blend": 92,
+      "visual": 82,
+      "blend": 89,
       "line": "Suddenly, a blue signal breaks through!",
       "mode": "Qwen",
       "overlap": 100,
@@ -49,8 +49,8 @@
       "hits": [
         "reveals"
       ],
-      "visual": 100,
-      "blend": 68,
+      "visual": 28,
+      "blend": 36,
       "line": "Then, the second probe is revealed.",
       "mode": "Qwen",
       "overlap": 50,
@@ -71,8 +71,8 @@
         "lost",
         "!"
       ],
-      "visual": 73,
-      "blend": 83,
+      "visual": 100,
+      "blend": 96,
       "line": "A red warning flashes. Signal lost!",
       "mode": "Qwen",
       "overlap": 100,
@@ -89,8 +89,8 @@
         "breaks",
         "!"
       ],
-      "visual": 90,
-      "blend": 92,
+      "visual": 82,
+      "blend": 89,
       "line": "Suddenly a blue signal breaks through.",
       "mode": "Qwen",
       "overlap": 100,
@@ -105,8 +105,8 @@
       "hits": [
         "reveals"
       ],
-      "visual": 100,
-      "blend": 68,
+      "visual": 28,
+      "blend": 36,
       "line": "The signal announces a second probe.",
       "mode": "Qwen",
       "overlap": 75,
@@ -125,8 +125,8 @@
         "lost",
         "!"
       ],
-      "visual": 73,
-      "blend": 83,
+      "visual": 100,
+      "blend": 96,
       "line": "A red warning signal flashed, and the signal was lost!",
       "mode": "Qwen",
       "overlap": 80,
@@ -143,8 +143,8 @@
         "breaks",
         "!"
       ],
-      "visual": 90,
-      "blend": 92,
+      "visual": 82,
+      "blend": 89,
       "line": "Suddenly, a blue signal breaks through!",
       "mode": "Qwen",
       "overlap": 100,
@@ -159,8 +159,8 @@
       "hits": [
         "reveals"
       ],
-      "visual": 100,
-      "blend": 68,
+      "visual": 28,
+      "blend": 36,
       "line": "The signal reveals a second probe.",
       "mode": "模型未通过检查 · 字幕摘录",
       "overlap": 100,

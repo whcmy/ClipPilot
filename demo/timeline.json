@@ -10,8 +10,8 @@
       "lost",
       "!"
     ],
-    "visual": 73,
-    "blend": 83,
+    "visual": 100,
+    "blend": 96,
     "line": "A red warning signal. Signal lost!",
     "mode": "Qwen",
     "overlap": 100,
@@ -30,8 +30,8 @@
       "breaks",
       "!"
     ],
-    "visual": 90,
-    "blend": 92,
+    "visual": 82,
+    "blend": 89,
     "line": "Suddenly, a blue signal breaks through!",
     "mode": "Qwen",
     "overlap": 100,
@@ -48,8 +48,8 @@
     "hits": [
       "reveals"
     ],
-    "visual": 100,
-    "blend": 68,
+    "visual": 28,
+    "blend": 36,
     "line": "Then, the second probe is revealed.",
     "mode": "Qwen",
     "overlap": 50,

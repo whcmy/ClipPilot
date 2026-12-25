@@ -44,8 +44,8 @@
     "strategy": "visual",
     "windows": [
       1,
-      5,
-      7
+      2,
+      5
     ],
     "hits": 2
   },
@@ -53,11 +53,11 @@
     "scenario": "flash",
     "strategy": "blend",
     "windows": [
+      1,
       2,
-      5,
-      7
+      5
     ],
-    "hits": 3
+    "hits": 2
   },
   {
     "scenario": "noisy_caption",
@@ -84,10 +84,10 @@
     "strategy": "blend",
     "windows": [
       2,
-      5,
-      7
+      3,
+      5
     ],
-    "hits": 3
+    "hits": 2
   },
   {
     "scenario": "missing_caption",
@@ -114,10 +114,10 @@
     "strategy": "blend",
     "windows": [
       2,
-      5,
-      7
+      4,
+      5
     ],
-    "hits": 3
+    "hits": 2
   },
   {
     "scenario": "static_reveal",
