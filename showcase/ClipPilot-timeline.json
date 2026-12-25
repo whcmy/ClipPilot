@@ -1,0 +1,57 @@
+[
+  {
+    "id": 0,
+    "start": 0.0,
+    "end": 5.0,
+    "source": "She suddenly grabs his face. One squeeze could crush him!",
+    "text": 75,
+    "hits": [
+      "suddenly",
+      "!"
+    ],
+    "visual": 75,
+    "blend": 75,
+    "line": "She could crush him with one hand.",
+    "mode": "编辑稿",
+    "overlap": 71,
+    "new_numbers": [],
+    "out_start": 0,
+    "out_end": 5.0
+  },
+  {
+    "id": 2,
+    "start": 10.0,
+    "end": 15.0,
+    "source": "Forty years ago, he broke her heart. But why?",
+    "text": 97,
+    "hits": [
+      "But",
+      "why",
+      "?"
+    ],
+    "visual": 43,
+    "blend": 73,
+    "line": "Forty years ago, he broke her heart.",
+    "mode": "编辑稿",
+    "overlap": 100,
+    "new_numbers": [],
+    "out_start": 5.0,
+    "out_end": 10.0
+  },
+  {
+    "id": 6,
+    "start": 30.0,
+    "end": 35.0,
+    "source": "He says two words. \"I'm sorry.\" Her grip loosens.",
+    "text": 24,
+    "hits": [],
+    "visual": 39,
+    "blend": 31,
+    "line": "All she wanted was two words. I'm sorry.",
+    "mode": "编辑稿",
+    "overlap": 57,
+    "new_numbers": [],
+    "out_start": 10.0,
+    "out_end": 15.0
+  }
+]

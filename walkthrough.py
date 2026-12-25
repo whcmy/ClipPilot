@@ -1,4 +1,4 @@
-"""Create a 30s explainer with the real source, measured scores and exported edit."""
+"""Render the Relay 09 benchmark explainer separately from the portfolio video."""
 from PIL import Image, ImageDraw, ImageFont
 import json
 from engine import BASE,inspect,run
@@ -48,5 +48,5 @@ run('-framerate','1/5','-i',out/'%d.png','-i',demo/'relay.mp4','-i',demo/'clip.m
     '[c]trim=35:40,setpts=PTS-STARTPTS[c1];[a1][b1][c1][2:v]concat=n=4:v=1:a=0,scale=360:640[fg];'
     '[bg][fg]overlay=866:40[v];[2:a]adelay=15000:all=1[voice]',
     '-map','[v]','-map','[voice]','-t','30','-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac',
-    '-movflags','+faststart',demo/'walkthrough.mp4')
-run('-i',demo/'walkthrough.mp4','-vf','fps=1/5,scale=480:270,tile=2x3','-frames:v','1',out/'check.jpg')
+    '-movflags','+faststart',out/'relay-walkthrough.mp4')
+run('-i',out/'relay-walkthrough.mp4','-vf','fps=1/5,scale=480:270,tile=2x3','-frames:v','1',out/'check.jpg')

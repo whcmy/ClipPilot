@@ -2,11 +2,17 @@
 
 把一段带字幕的故事剪成英文竖屏短片。创作者可以逐句对照原片、纠正模型生成的旁白，再导出带英文配音的 MP4 和可追溯的时间轴。
 
-[30 秒产品演示](demo/walkthrough.mp4) · [40 秒原创素材](demo/relay.mp4) · [15 秒成片](demo/clip.mp4) · [英文字幕](demo/clip.srt) · [剪辑时间轴](demo/timeline.json) · [产品设计](docs/PRD.md) · [策略实验](docs/results.md) · [竞品对照](docs/research.md)
+[**35 秒产品演示**](demo/walkthrough.mp4) · [1080p 高清版](showcase/ClipPilot-Demo-35s.mp4) · [15 秒英文短片](showcase/The-Bridge-15s.mp4) · [产品设计](docs/PRD.md) · [策略实验](docs/results.md) · [竞品对照](docs/research.md)
 
-![Relay 09 成片抽帧，依次为信号丢失、收到信号、发现第二台探测器](docs/storyboard.jpg)
+[![ClipPilot 演示《桥上》：40 秒剪成 15 秒，该留哪一幕？](showcase/ClipPilot-cover.jpg)](demo/walkthrough.mp4)
 
-**示例**　原片中，第 10 秒通信中断，第 25 秒出现蓝色信号，第 35 秒揭示另一台探测器。选段器在八个候选窗口中保留这三段，按剧情顺序拼接。快节奏文案实验曾凭空增加“第三个信号”，现在程序会发现新增的序数词并退回字幕原句。
+**为什么把 85 分的打斗镜头换成 31 分的道歉？** 前者动作更强，后者解释了她为什么松手。演示还记录了一次英文改稿。Qwen 把机械手抓住男主的画面写成了关门，编辑回看原片后改写了这句旁白。
+
+《桥上》改编自 [Tears of Steel](https://mango.blender.org/) · (CC) Blender Foundation | mango.blender.org · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。素材经过重新剪辑和竖屏构图。演示最后 15 秒按导出时间轴重新配音、混音和制作字幕。[查看工作台直出](showcase/ClipPilot-export-15s.mp4) · [查看素材、打分和剪辑记录](showcase/README.md)
+
+## 用原创样片复现选段实验
+
+内置的《Relay 09》是独立制作的 40 秒原创样片，用于对照不同选段策略。第 10 秒通信中断，第 25 秒出现蓝色信号，第 35 秒揭示另一台探测器。加入模拟干扰后，融合分排名前三的片段可能漏掉结尾。[原创素材](demo/relay.mp4) · [15 秒导出](demo/clip.mp4) · [英文字幕](demo/clip.srt) · [剪辑时间轴](demo/timeline.json) · [实验结果](docs/results.md)
 
 ## 运行
 

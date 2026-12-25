@@ -1,0 +1,152 @@
+{
+  "summary": "She suddenly grabs his face. One squeeze could crush him! An operator starts the playback. Celia appears on the bridge. Forty years ago, he broke her heart. But why? The crew prepares Thom for the scene. The barricade breaks. The machines are inside! The scientist tries to stop the playback. He says two words. \"I'm sorry.\" Her grip loosens. Thom looks up at the machine.",
+  "rows": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 5.0,
+      "source": "She suddenly grabs his face. One squeeze could crush him!",
+      "text": 75,
+      "hits": [
+        "suddenly",
+        "!"
+      ],
+      "visual": 75,
+      "blend": 75
+    },
+    {
+      "id": 1,
+      "start": 5.0,
+      "end": 10.0,
+      "source": "An operator starts the playback. Celia appears on the bridge.",
+      "text": 25,
+      "hits": [],
+      "visual": 84,
+      "blend": 52
+    },
+    {
+      "id": 2,
+      "start": 10.0,
+      "end": 15.0,
+      "source": "Forty years ago, he broke her heart. But why?",
+      "text": 97,
+      "hits": [
+        "But",
+        "why",
+        "?"
+      ],
+      "visual": 43,
+      "blend": 73
+    },
+    {
+      "id": 3,
+      "start": 15.0,
+      "end": 20.0,
+      "source": "The crew prepares Thom for the scene.",
+      "text": 18,
+      "hits": [],
+      "visual": 33,
+      "blend": 25
+    },
+    {
+      "id": 4,
+      "start": 20.0,
+      "end": 25.0,
+      "source": "The barricade breaks. The machines are inside!",
+      "text": 73,
+      "hits": [
+        "breaks",
+        "!"
+      ],
+      "visual": 100,
+      "blend": 85
+    },
+    {
+      "id": 5,
+      "start": 25.0,
+      "end": 30.0,
+      "source": "The scientist tries to stop the playback.",
+      "text": 20,
+      "hits": [],
+      "visual": 70,
+      "blend": 42
+    },
+    {
+      "id": 6,
+      "start": 30.0,
+      "end": 35.0,
+      "source": "He says two words. \"I'm sorry.\" Her grip loosens.",
+      "text": 24,
+      "hits": [],
+      "visual": 39,
+      "blend": 31
+    },
+    {
+      "id": 7,
+      "start": 35.0,
+      "end": 40.0,
+      "source": "Thom looks up at the machine.",
+      "text": 14,
+      "hits": [],
+      "visual": 39,
+      "blend": 25
+    }
+  ],
+  "script": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 5.0,
+      "source": "She suddenly grabs his face. One squeeze could crush him!",
+      "text": 75,
+      "hits": [
+        "suddenly",
+        "!"
+      ],
+      "visual": 75,
+      "blend": 75,
+      "line": "Then, the door slams shut.",
+      "mode": "Qwen",
+      "overlap": 0,
+      "new_numbers": []
+    },
+    {
+      "id": 2,
+      "start": 10.0,
+      "end": 15.0,
+      "source": "Forty years ago, he broke her heart. But why?",
+      "text": 97,
+      "hits": [
+        "But",
+        "why",
+        "?"
+      ],
+      "visual": 43,
+      "blend": 73,
+      "line": "Then, he broke her heart. But why?",
+      "mode": "Qwen",
+      "overlap": 86,
+      "new_numbers": []
+    },
+    {
+      "id": 4,
+      "start": 20.0,
+      "end": 25.0,
+      "source": "The barricade breaks. The machines are inside!",
+      "text": 73,
+      "hits": [
+        "breaks",
+        "!"
+      ],
+      "visual": 100,
+      "blend": 85,
+      "line": "The barricade is broken. The machines are inside!",
+      "mode": "Qwen",
+      "overlap": 75,
+      "new_numbers": []
+    }
+  ],
+  "platform": "TikTok",
+  "strategy": "blend",
+  "style": "suspense"
+}
