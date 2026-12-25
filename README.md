@@ -1,0 +1,50 @@
+# ClipPilot ｜海外短视频剪辑工作台
+
+把一段带字幕的故事剪成英文竖屏短片。创作者可以逐句对照原片、纠正模型生成的旁白，再导出带英文配音的 MP4 和可追溯的时间轴。
+
+[40 秒原创素材](demo/relay.mp4) · [15 秒成片](demo/clip.mp4) · [英文字幕](demo/clip.srt) · [剪辑时间轴](demo/timeline.json) · [产品设计](docs/PRD.md) · [策略实验](docs/results.md) · [竞品对照](docs/research.md)
+
+![Relay 09 成片抽帧，依次为信号丢失、收到信号、发现第二台探测器](docs/storyboard.jpg)
+
+**示例**　原片中，第 10 秒通信中断，第 25 秒出现蓝色信号，第 35 秒揭示另一台探测器。选段器在八个候选窗口中保留这三段，按剧情顺序拼接。快节奏文案实验曾凭空增加“第三个信号”，现在程序会发现新增的序数词并退回字幕原句。
+
+## 运行
+
+已在 Windows、Python 3.11 上验证。安装基础依赖后可直接使用样片、规则选段和字幕摘录。Windows 双击 start.cmd 也可启动基础版。浏览器打开 http://127.0.0.1:7864 。
+
+~~~powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python app.py
+~~~
+
+要使用本地模型，先在同一目录执行以下命令，然后重新启动服务。下载器校验固定版本的 [Qwen2.5-0.5B-Instruct ONNX](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) 权重和分词器，模型约 512 MB。使用 CPU 推理，无需 API 密钥。
+
+~~~powershell
+.venv\Scripts\python -m pip install -r ai.txt
+.venv\Scripts\python download.py
+~~~
+
+1. 保留内置样片，或先导入自有 MP4，再导入 UTF-8 SRT。建议使用英文字幕。单次上传共 300 MB 以内，片长 3 秒至 10 分钟。
+2. 勾选 **Qwen 英文改写**，选择平台、风格、策略和时长，点击 **重新选段**。默认快速预览使用字幕摘录。变更设置会清空当前编辑。
+3. 点击时间轴方块增减片段，点时间码回看原片。用原字幕核对解说和剧情草稿。每段最多 18 个英文单词，建议 6–10 词。
+4. 点击 **合成竖屏视频**。Windows 配音使用系统英语语音，其他环境可静音导出。输出 540 × 960、24 fps 的 H.264/AAC 文件，替换原声。下载 SRT、时间轴和分析记录可继续编辑。
+
+## 工作流
+
+~~~mermaid
+flowchart LR
+ A[MP4] --> B[FFmpeg 帧差]
+ C[SRT] --> D[字幕线索]
+ B --> E[候选排序]
+ D --> E
+ E --> F[本地 Qwen 或字幕摘录]
+ F --> G[格式与数字核验]
+ G --> H[人工复核]
+ H --> I[配音与竖屏合成]
+~~~
+
+- **engine.py** 负责选段和导出，**writer.py** 用 ONNX Runtime 推理，解码逻辑改编自 [QualityRAG](https://github.com/whcmy/QualityRAG)。**app.py** 提供本地接口。前端使用原生 JS。
+- **make_demo.py** 绘制原创样片。**benchmark.py** 在已安装模型及 Windows 英语语音时复现实验并重新生成样例结果。运行 `python -m unittest -v` 检查字幕、选段、错误回退和导出。
+- 视频与中间文件保存在本机 runs/，未自动清除。关闭服务后可按项目清理。请仅处理可信且拥有使用权的素材。单机演示服务没有多用户权限隔离，请勿暴露到公网。
+- 画面分数衡量运动变化。模型读取字幕，无法识别无字幕画面中的人物或对白。无字幕时支持按画面选段与手写英文稿。当前未接入语音识别、Dify、自动发布或线上流量数据。

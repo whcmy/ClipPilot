@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClipPilot · 竖屏剪辑台</title>
+<link rel="stylesheet" href="/web/studio.css">
+<header><b><i>▶</i> ClipPilot</b><span>剪辑工作台</span><small>●　本地处理</small></header>
+<main>
+<section class="title"><div><label>STUDIO　/　01</label><h1 id="name">Relay 09 <em>原创样片</em></h1></div>
+<div><label class="upload">＋ 导入 MP4<input type="file" id="video" accept="video/mp4"></label> <label class="upload" id="subLabel">导入 SRT<input type="file" id="srt" accept=".srt"></label></div></section>
+<article>
+<aside>
+<div class="player"><video id="preview" controls playsinline src="/sample" preload="auto"></video></div>
+<div class="line"><strong id="screen">原始素材</strong><button id="back" hidden>返回原片</button></div>
+<p id="details">40 秒 · 英文字幕 · 9:16</p>
+</aside>
+<section class="desk">
+<div class="controls">
+<label>目标平台<select id="platform"><option>TikTok</option><option>Shorts</option><option>Reels</option></select></label>
+<label>解说风格<select id="style"><option value="suspense">悬疑</option><option value="recap">剧情速览</option><option value="fast">快节奏</option></select></label>
+<label>选段依据<select id="strategy"><option value="blend">字幕 + 画面</option><option value="text">字幕线索</option><option value="visual">画面变化</option></select></label>
+<label>目标时长<select id="duration"><option value="15">约 15 秒</option><option value="30">约 30 秒</option><option value="60">约 60 秒</option></select></label>
+</div>
+<div class="line"><label><input id="ai" type="checkbox" disabled> Qwen 英文改写 <small id="check"></small></label><button id="analyze">重新选段 ↗</button></div>
+<hr><details id="summary" hidden><summary>Qwen 剧情草稿 · 基于字幕前 1800 字符，请核对</summary><p id="story"></p></details>
+<div class="line"><h2>高光时间轴</h2><span id="total"></span></div>
+<div id="track"></div><p id="hint">点击方块增减片段，点击时间码回看原片。分数表示选段优先级。</p>
+<div class="line"><h2>英文解说</h2><label><input type="checkbox" id="voice"> 英文配音</label></div>
+<div id="cards"></div>
+<p>词汇重合度仅供核对，事实和语气请对照原片确认。导出会替换原声。</p>
+<div class="line"><span id="status" role="status"></span><button class="primary" id="export" disabled>合成竖屏视频 →</button></div>
+<div id="files"></div>
+</section>
+</article>
+</main><script src="/web/studio.js"></script></html>

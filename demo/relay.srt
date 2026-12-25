@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:05,000
+A lone probe circles the silent moon.
+
+2
+00:00:05,000 --> 00:00:10,000
+Dust floats beyond the solar panels.
+
+3
+00:00:10,000 --> 00:00:15,000
+A red warning flashes. Signal lost!
+
+4
+00:00:15,000 --> 00:00:20,000
+The probe drifts into the shadow.
+
+5
+00:00:20,000 --> 00:00:25,000
+The last battery is almost empty.
+
+6
+00:00:25,000 --> 00:00:30,000
+Suddenly a blue signal breaks through!
+
+7
+00:00:30,000 --> 00:00:35,000
+The clock keeps ticking.
+
+8
+00:00:35,000 --> 00:00:40,000
+The signal reveals a second probe.

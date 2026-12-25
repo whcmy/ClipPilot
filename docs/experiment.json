@@ -1,0 +1,152 @@
+[
+  {
+    "scenario": "original",
+    "strategy": "text",
+    "windows": [
+      2,
+      5,
+      7
+    ],
+    "hits": 3
+  },
+  {
+    "scenario": "original",
+    "strategy": "visual",
+    "windows": [
+      2,
+      5,
+      7
+    ],
+    "hits": 3
+  },
+  {
+    "scenario": "original",
+    "strategy": "blend",
+    "windows": [
+      2,
+      5,
+      7
+    ],
+    "hits": 3
+  },
+  {
+    "scenario": "flash",
+    "strategy": "text",
+    "windows": [
+      2,
+      5,
+      7
+    ],
+    "hits": 3
+  },
+  {
+    "scenario": "flash",
+    "strategy": "visual",
+    "windows": [
+      1,
+      5,
+      7
+    ],
+    "hits": 2
+  },
+  {
+    "scenario": "flash",
+    "strategy": "blend",
+    "windows": [
+      2,
+      5,
+      7
+    ],
+    "hits": 3
+  },
+  {
+    "scenario": "noisy_caption",
+    "strategy": "text",
+    "windows": [
+      2,
+      3,
+      5
+    ],
+    "hits": 2
+  },
+  {
+    "scenario": "noisy_caption",
+    "strategy": "visual",
+    "windows": [
+      2,
+      5,
+      7
+    ],
+    "hits": 3
+  },
+  {
+    "scenario": "noisy_caption",
+    "strategy": "blend",
+    "windows": [
+      2,
+      5,
+      7
+    ],
+    "hits": 3
+  },
+  {
+    "scenario": "missing_caption",
+    "strategy": "text",
+    "windows": [
+      2,
+      4,
+      5
+    ],
+    "hits": 2
+  },
+  {
+    "scenario": "missing_caption",
+    "strategy": "visual",
+    "windows": [
+      2,
+      5,
+      7
+    ],
+    "hits": 3
+  },
+  {
+    "scenario": "missing_caption",
+    "strategy": "blend",
+    "windows": [
+      2,
+      5,
+      7
+    ],
+    "hits": 3
+  },
+  {
+    "scenario": "static_reveal",
+    "strategy": "text",
+    "windows": [
+      2,
+      5,
+      7
+    ],
+    "hits": 3
+  },
+  {
+    "scenario": "static_reveal",
+    "strategy": "visual",
+    "windows": [
+      1,
+      2,
+      5
+    ],
+    "hits": 2
+  },
+  {
+    "scenario": "static_reveal",
+    "strategy": "blend",
+    "windows": [
+      2,
+      4,
+      5
+    ],
+    "hits": 2
+  }
+]

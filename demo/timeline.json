@@ -1,0 +1,60 @@
+[
+  {
+    "id": 2,
+    "start": 10.0,
+    "end": 15.0,
+    "source": "A red warning flashes. Signal lost!",
+    "text": 92,
+    "hits": [
+      "warning",
+      "lost",
+      "!"
+    ],
+    "visual": 73,
+    "blend": 83,
+    "line": "A red warning signal. Signal lost!",
+    "mode": "Qwen",
+    "overlap": 100,
+    "new_numbers": [],
+    "out_start": 0,
+    "out_end": 5.0
+  },
+  {
+    "id": 5,
+    "start": 25.0,
+    "end": 30.0,
+    "source": "Suddenly a blue signal breaks through!",
+    "text": 94,
+    "hits": [
+      "Suddenly",
+      "breaks",
+      "!"
+    ],
+    "visual": 90,
+    "blend": 92,
+    "line": "Suddenly, a blue signal breaks through!",
+    "mode": "Qwen",
+    "overlap": 100,
+    "new_numbers": [],
+    "out_start": 5.0,
+    "out_end": 10.0
+  },
+  {
+    "id": 7,
+    "start": 35.0,
+    "end": 40.0,
+    "source": "The signal reveals a second probe.",
+    "text": 42,
+    "hits": [
+      "reveals"
+    ],
+    "visual": 100,
+    "blend": 68,
+    "line": "Then, the second probe is revealed.",
+    "mode": "Qwen",
+    "overlap": 50,
+    "new_numbers": [],
+    "out_start": 10.0,
+    "out_end": 15.0
+  }
+]
