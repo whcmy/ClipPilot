@@ -2,7 +2,7 @@
 
 把一段带字幕的故事剪成英文竖屏短片。创作者可以逐句对照原片、纠正模型生成的旁白，再导出带英文配音的 MP4 和可追溯的时间轴。
 
-[40 秒原创素材](demo/relay.mp4) · [15 秒成片](demo/clip.mp4) · [英文字幕](demo/clip.srt) · [剪辑时间轴](demo/timeline.json) · [产品设计](docs/PRD.md) · [策略实验](docs/results.md) · [竞品对照](docs/research.md)
+[30 秒产品演示](demo/walkthrough.mp4) · [40 秒原创素材](demo/relay.mp4) · [15 秒成片](demo/clip.mp4) · [英文字幕](demo/clip.srt) · [剪辑时间轴](demo/timeline.json) · [产品设计](docs/PRD.md) · [策略实验](docs/results.md) · [竞品对照](docs/research.md)
 
 ![Relay 09 成片抽帧，依次为信号丢失、收到信号、发现第二台探测器](docs/storyboard.jpg)
 
